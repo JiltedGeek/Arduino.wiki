@@ -1,6 +1,13 @@
 ## LIBRARY:
 
 #include <Servo.h>
+int servoPin=9;
+int servoPos=0;
+
+Servo myServo;
+
+myServo.attach(servoPin);
+myServo.write(servoPos);
 
 
 ## VARIABLES:
