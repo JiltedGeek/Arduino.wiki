@@ -72,7 +72,7 @@ Serial.available();
 
 Serial.println(“Input something: “);
 
-while (Serial.available==0){}
+while (Serial.available()==0){}
 
 Input=Serial.parseInt();
 
