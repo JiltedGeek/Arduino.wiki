@@ -13,6 +13,8 @@
 
 void setup() 
 {
+  //set pinmodes
+  pinMode(servoPin,OUTPUT);
 
   //start serial monitor
   Serial.begin(9600);
@@ -35,7 +37,6 @@ void loop()
   
   servoPos=Serial.parseInt();
     
-
     // set min level for angle
     if (servoPos<servoMin) 
     {
