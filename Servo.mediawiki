@@ -1,0 +1,50 @@
+  //get libraries
+  #include <Servo.h>
+
+  //set variables
+  int servoPin=9;
+  int servoDefault=0;
+  int servoPos;
+
+  //define servo
+  Servo myServo;
+
+void setup() 
+{
+
+  //start serial monitor
+  Serial.begin(9600);
+
+  //create servo object
+  myServo.attach(servoPin);
+
+  //reset servo position
+  myServo.write(servoDefault);
+}
+
+void loop() 
+{
+  
+  // user input asked
+  Serial.println("Start angle = 0 What angle do you want (0-175)? ");
+  while (Serial.available()==0){}
+  
+  servoPos=Serial.parseInt();
+    
+    //set max limit for angle
+    if (servoPos>175) 
+    {
+      servoPos=175;
+    }
+    
+    
+    // set min level for angle
+    if (servoPos<0) 
+    {
+      servoPos=0;
+    }
+
+  //move servo to given angle
+  myServo.write(servoPos);
+  Serial.println(servoPos);
+}
